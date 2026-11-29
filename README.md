@@ -18,7 +18,7 @@
 
 ## whoami
 
-Cybersecurity professional pairing hands-on **offensive security** and **OSINT** with a strong network and systems foundation. Recently chained web, container, and Kubernetes flaws to reach a live Amazon EKS cluster's data plane, and built an AI-assisted ransomware detector. B.Sc. in Computer Science (Networking & Cybersecurity); **CEH** certified.
+Cybersecurity professional pairing hands-on **offensive security** and **OSINT** with a strong network and systems foundation. Recently chained web, container, and Kubernetes flaws to reach a live Amazon EKS cluster's data plane, and built Aegis Sentinel, a defensive ransomware and malicious-file scanner. B.Sc. in Computer Science (Networking & Cybersecurity); **CEH** certified.
 
 I work the full attack chain — web exploitation → RCE → container foothold → **Kubernetes RBAC abuse, lateral movement, and privilege escalation** — and build the defensive tooling to match.
 
@@ -50,25 +50,28 @@ I work the full attack chain — web exploitation → RCE → container foothold
 
 ## 🚀 Featured Projects
 
-### [Thndr Security CTF — Internship Security Assessment](https://github.com/zzddf656666/Thndr-Security-CTF-Writeup)
+### [Thndr Security CTF — Internship Security Assessment](https://github.com/Abdelrahman-El-Maghraby/Thndr-Security-CTF-Writeup)
 
 - Solo cloud-native penetration test against a live Amazon EKS environment (eu-central-1) — captured 4 of 5 flags.
 - Bypassed authentication via SQL injection and achieved RCE as root via OS command injection.
 - Escalated into the Kubernetes API by abusing auto-mounted SA tokens and over-permissive RBAC; enumerated rights with `SelfSubjectRulesReview` and read protected cluster Secrets.
 - Moved laterally between pods via the K8s exec API (SPDY/WebSocket) and escalated by deploying a custom PodSpec under a target identity; every finding mapped to concrete remediations (CWE/CVSS + MITRE ATT&CK).
+- **Reviewer questions answered:** SQLi-to-RCE paths, container-vs-host checks, RBAC abuse and fixes, and how I used AI during the assessment — [read them](https://abdelrahman-el-maghraby.gitbook.io/security-engineering-notebook/ctf/thndr-eks#questions-reviewers-ask).
 
-### [Hybrid Ransomware Detection System](https://github.com/zzddf656666/hybrid-ransomware-detector)
+### [Aegis Sentinel — Hybrid Ransomware Detector](https://github.com/Abdelrahman-El-Maghraby/hybrid-ransomware-detector)
 
-- Seven-layer scanner for PDF and Word documents fusing cryptographic + fuzzy/structural hashing (TLSH/ssdeep), VBA-macro triage, a YARA engine, VirusTotal, and a local-first LLM into an explainable 0–100 risk score.
-- Hardened the LLM layer against prompt injection (system/user role isolation, temperature 0) and kept all API keys in a local `.env`, never in code.
-- OCR fallback (Tesseract + Poppler) for scanned/image-only PDFs, scheduled background scans, and cross-platform autostart — Windows registry, macOS launchd, Linux systemd — on x86_64 and ARM64.
-- Desktop GUI (CustomTkinter dark dashboard: live scan progress, per-layer results, report browser) alongside a fully independent CLI; detailed JSON + TXT report per scan.
+- Defensive scanner (v4.8) that inspects files without running them: PDF, Office, RTF, archives (ZIP, 7z, RAR, ISO), scripts, Windows and Linux programs, web pages and e-mail. Twenty detection layers feed a transparent weighted scoring matrix and an explainable 0–100 risk score.
+- Layers include cryptographic and fuzzy hashing (TLSH/ssdeep), VBA-stomping and XLM macro analysis, YARA, encrypted-content detection, HTML smuggling, QR-code links, a static ML classifier, VirusTotal, and a local-first LLM.
+- Hardened the LLM layer against prompt injection: hidden-text detection before the model runs, per-request nonce delimiters, JSON-only output at temperature 0, and a capped score so a fooled model can't clear technical findings.
+- CLI, desktop GUI, token-protected REST API and a Docker deployment whose analysis service has no network access; ransomware canary tripwires and an AES-256-GCM quarantine vault. CI on Linux, Windows and macOS.
+- **Reviewer questions answered:** evading YARA, entropy and the LLM, and defending the LLM against prompt injection — [read them](https://abdelrahman-el-maghraby.gitbook.io/security-engineering-notebook/projects/ransomware-detector#questions-reviewers-ask).
 
-### [Linux System Maintenance Tool](https://github.com/zzddf656666/linux-maintain)
+### [Linux System Maintenance Tool](https://github.com/Abdelrahman-El-Maghraby/linux-maintain)
 
 - Safe, idempotent Bash maintenance & security-audit tool for Debian, Ubuntu, and Kali: apt updates/upgrades, package repair, hardware-detected firmware/GPU drivers/microcode, and SSD TRIM.
 - Safe-by-default design with strict error handling (`set -Eeuo pipefail`); high-risk repairs are strictly opt-in, previewable with `--dry-run`, and back up every file they touch.
 - Pre-upgrade snapshots, SUID/world-writable and SSH-posture audits, an attack-surface summary, and failure alerting; detects bare-metal vs VM vs WSL and is multi-arch (amd64/arm64/i386) with systemd-timer automation.
+- **Reviewer questions answered:** dangerous SUID binaries and how to triage them, and SSH changes that lock admins out — [read them](https://abdelrahman-el-maghraby.gitbook.io/security-engineering-notebook/projects/linux-maintain#questions-reviewers-ask).
 
 ## 💼 Professional Experience
 
