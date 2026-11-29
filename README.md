@@ -10,7 +10,7 @@
 [![TryHackMe](https://img.shields.io/badge/TryHackMe-212C42?style=flat-square&logo=tryhackme&logoColor=white)](https://tryhackme.com/p/maghraby6271)
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/b_X51kkBIq4)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:abdelrahmanfekrymaghrby@gmail.com)
-[![GitBook](https://img.shields.io/badge/Security_Notebook-3884FF?style=flat-square&logo=gitbook&logoColor=white)](https://abdelrahman-el-maghraby.gitbook.io/security-engineering-notebook/)
+[![GitBook](https://img.shields.io/badge/Security_Notebook-3884FF?style=flat-square&logo=gitbook&logoColor=white)](https://abdelrahman-el-maghraby.gitbook.io/notebook)
 
 </div>
 
@@ -56,7 +56,7 @@ I work the full attack chain — web exploitation → RCE → container foothold
 - Bypassed authentication via SQL injection and achieved RCE as root via OS command injection.
 - Escalated into the Kubernetes API by abusing auto-mounted SA tokens and over-permissive RBAC; enumerated rights with `SelfSubjectRulesReview` and read protected cluster Secrets.
 - Moved laterally between pods via the K8s exec API (SPDY/WebSocket) and escalated by deploying a custom PodSpec under a target identity; every finding mapped to concrete remediations (CWE/CVSS + MITRE ATT&CK).
-- **Reviewer questions answered:** SQLi-to-RCE paths, container-vs-host checks, RBAC abuse and fixes, and how I used AI during the assessment — [read them](https://abdelrahman-el-maghraby.gitbook.io/security-engineering-notebook/ctf/thndr-eks#questions-reviewers-ask).
+- **Reviewer questions answered:** SQLi-to-RCE paths, container-vs-host checks, RBAC abuse and fixes, and how I used AI during the assessment — [read them](https://abdelrahman-el-maghraby.gitbook.io/notebook/offensive-security/thndr-eks#questions-reviewers-ask).
 
 ### [Aegis Sentinel — Hybrid Ransomware Detector](https://github.com/Abdelrahman-El-Maghraby/hybrid-ransomware-detector)
 
@@ -64,14 +64,14 @@ I work the full attack chain — web exploitation → RCE → container foothold
 - Layers include cryptographic and fuzzy hashing (TLSH/ssdeep), VBA-stomping and XLM macro analysis, YARA, encrypted-content detection, HTML smuggling, QR-code links, a static ML classifier, VirusTotal, and a local-first LLM.
 - Hardened the LLM layer against prompt injection: hidden-text detection before the model runs, per-request nonce delimiters, JSON-only output at temperature 0, and a capped score so a fooled model can't clear technical findings.
 - CLI, desktop GUI, token-protected REST API and a Docker deployment whose analysis service has no network access; ransomware canary tripwires and an AES-256-GCM quarantine vault. CI on Linux, Windows and macOS.
-- **Reviewer questions answered:** evading YARA, entropy and the LLM, and defending the LLM against prompt injection — [read them](https://abdelrahman-el-maghraby.gitbook.io/security-engineering-notebook/projects/ransomware-detector#questions-reviewers-ask).
+- **Reviewer questions answered:** evading YARA, entropy and the LLM, and defending the LLM against prompt injection — [read them](https://abdelrahman-el-maghraby.gitbook.io/notebook/security-projects/ransomware-detector#questions-reviewers-ask).
 
 ### [Linux System Maintenance Tool](https://github.com/Abdelrahman-El-Maghraby/linux-maintain)
 
 - Safe, idempotent Bash maintenance & security-audit tool for Debian, Ubuntu, and Kali: apt updates/upgrades, package repair, hardware-detected firmware/GPU drivers/microcode, and SSD TRIM.
 - Safe-by-default design with strict error handling (`set -Eeuo pipefail`); high-risk repairs are strictly opt-in, previewable with `--dry-run`, and back up every file they touch.
 - Pre-upgrade snapshots, SUID/world-writable and SSH-posture audits, an attack-surface summary, and failure alerting; detects bare-metal vs VM vs WSL and is multi-arch (amd64/arm64/i386) with systemd-timer automation.
-- **Reviewer questions answered:** dangerous SUID binaries and how to triage them, and SSH changes that lock admins out — [read them](https://abdelrahman-el-maghraby.gitbook.io/security-engineering-notebook/projects/linux-maintain#questions-reviewers-ask).
+- **Reviewer questions answered:** dangerous SUID binaries and how to triage them, and SSH changes that lock admins out — [read them](https://abdelrahman-el-maghraby.gitbook.io/notebook/security-projects/linux-maintain#questions-reviewers-ask).
 
 ## 💼 Professional Experience
 
